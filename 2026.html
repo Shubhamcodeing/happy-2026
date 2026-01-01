@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== KEYWORDS (CUSTOM COLORS & FONT) ===== */
+:root{
+    --bg-gradient: radial-gradient(circle, #190ee9, #090979, #ca2c2c);
+    --main-color: gold;
+    --text-color: white;
+    --cursor-color: white;
+    --overlay-color: rgba(0,0,0,0.5);
+    --main-font: 'Poppins', sans-serif;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: var(--main-font);
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    color: var(--text-color);
+}
+
+/* ===== VIDEO BACKGROUND ===== */
+video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-3;
+}
+
+/* Dark overlay for readability */
+.overlay{
+    position:fixed;
+    inset:0;
+    background: var(--overlay-color);
+    z-index:-2;
+}
+
+/* ===== CENTER TEXT ===== */
+.content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    text-align:center;
+    z-index:10;
+}
+
+h1{
+    font-size:3rem;
+}
+
+h2{
+    font-size:5rem;
+    color: var(--main-color);
+    margin:15px 0;
+    text-shadow:0 0 20px var(--main-color);
+}
+
+/* ===== TYPING TEXT ===== */
+#typing{
+    font-size:1.5rem;
+    border-right:3px solid var(--cursor-color);
+    white-space:nowrap;
+    overflow:hidden;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink{
+    50%{ border-color: transparent; }
+}
+
+/* ===== FIREWORKS CANVAS ===== */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+</style>
+</head>
+
+<body>
+    
+
+<!-- 🎥 Background Video -->
+<video autoplay muted loop>
+    <source src="https://media.istockphoto.com/id/1820063454/video/firework-bokeh-video.avif?s=640x640&k=20&c=biG2HmOhz1rb_dyDE7Fg0Y6pyR9HWmf8QoBUVSn3Gvg=" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<canvas id="fireworks"></canvas>
+
+<div class="content">
+    <h1>🎉 Happy New Year 🎉</h1>
+    <h2>2026</h2>
+    <div id="typing"></div>
+</div>
+
+<script>
+// ===== Typing Animation =====
+const text = "Wishing you success, happiness & new beginnings ✨";
+let index = 0;
+function type(){
+    if(index < text.length){
+        typing.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(type, 80);
+    }
+}
+type();
+
+// ===== Fireworks Animation =====
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles = [];
+
+function createFirework(){
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+
+    for(let i=0;i<80;i++){
+        particles.push({
+            x, y,
+            r: Math.random()*2+1,
+            c: `hsl(${Math.random()*360},100%,50%)`,
+            dx: (Math.random()-0.5)*6,
+            dy: (Math.random()-0.5)*6,
+            life: 100
+        });
+    }
+}
+
+function animate(){
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,i)=>{
+        p.x += p.dx;
+        p.y += p.dy;
+        p.life--;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle = p.c;
+        ctx.fill();
+
+        if(p.life <= 0) particles.splice(i,1);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+setInterval(createFirework, 700);
+animate();
+
+onresize = ()=>{
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+};
+</script>
+
+</body>
+</html>
